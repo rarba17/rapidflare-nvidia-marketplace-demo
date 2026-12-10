@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rapidflare-catalog"
+version = "0.1.0"
+description = "Deterministic datasheet PDF -> Excel catalog pipeline for the NVIDIA Marketplace demo"
+requires-python = ">=3.10"
+dependencies = [
+    "pypdf>=6.0,<7",
+    "openpyxl>=3.1,<4",
+]
+
+[project.scripts]
+build-catalog = "catalog_pipeline.build_catalog:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

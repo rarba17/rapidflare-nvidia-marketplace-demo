@@ -1,0 +1,20 @@
+# Source datasheets are not committed; the brief does not require them.
+datasheets/
+*.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Keep the produced workbook and the rendered Demo Pack
+!output/jetson_catalog.xlsx
+!demo_pack/DEMO_PACK.pdf

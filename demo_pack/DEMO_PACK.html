@@ -1,0 +1,373 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+@page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+body { font-family: Helvetica, Arial, sans-serif; font-size: 9.3pt;
+       line-height: 1.38; color: #222; }
+h1 { color: #1F3864; font-size: 20pt; margin: 0 0 4pt 0; }
+h2 { color: #1F3864; font-size: 13pt; margin: 16pt 0 5pt 0;
+     border-bottom: 1px solid #B4C6E7; padding-bottom: 2pt; }
+h3 { color: #2E5496; font-size: 11pt; margin: 11pt 0 3pt 0; }
+p { margin: 4pt 0; }
+ul, ol { margin: 4pt 0 6pt 16pt; padding: 0; }
+li { margin: 2pt 0; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 9pt 0;
+        font-size: 8.4pt; }
+th { background: #1F3864; color: #fff; text-align: left;
+     padding: 3pt 4pt; border: 1px solid #8EA9DB; }
+td { padding: 3pt 4pt; border: 1px solid #B4C6E7; vertical-align: top; }
+tr:nth-child(even) td { background: #F2F5FB; }
+blockquote { margin: 6pt 0; padding: 5pt 8pt; background: #EEF3FA;
+             border-left: 3pt solid #2E5496; }
+code { font-family: Courier, monospace; font-size: 8.4pt; color: #7A3E00; }
+strong { color: #111; }
+hr { border: 0; border-top: 1px solid #B4C6E7; margin: 10pt 0; }
+a { color: #1F3864; text-decoration: none; }
+</style></head>
+<body><h1>Demo Pack - NVIDIA Marketplace Product Copilot</h1>
+<p><strong>Prepared for:</strong> NVIDIA Marketplace Sales (Director of Applications Engineering + 2 Sales)
+<strong>Demo call:</strong> Thursday, 30 minutes
+<strong>Dry run:</strong> Tuesday
+<strong>Built by:</strong> Rapidflare FDE
+<strong>Catalog:</strong> <code>output/jetson_catalog.xlsx</code> in the submitted GitHub repo
+<strong>Supporting files:</strong> <code>demo/agent_prompt.md</code>, <code>demo/agent_transcript.md</code>,
+<code>demo/demo_queries.py</code>, <code>demo_pack/LOOM_SCRIPTS.md</code></p>
+<hr />
+<h2>1. One-line pitch</h2>
+<blockquote>
+<p>"A product copilot that answers the questions your Applications Engineers and
+distributors ask every day - which part fits, how two parts compare, where a
+value lives in the datasheet - from your own 20 NVIDIA Jetson and partner
+datasheets, with a citation for every answer."</p>
+</blockquote>
+<p>This is not a generic chatbot. It knows the difference between an AGX Orin
+module, an IGX board kit and a Vecow railway box, and it refuses to guess when
+the datasheet does not say.</p>
+<hr />
+<h2>2. What the demo proves today</h2>
+<ul>
+<li><strong>20 products</strong> ingested: 15 NVIDIA Jetson / IGX products and 5 partner
+  systems (Aetina, AI Blox, Neousys, Seeed Studio, Vecow).</li>
+<li><strong>466 sourced spec values</strong> extracted into one Excel catalog.</li>
+<li>Every value carries the <strong>source PDF and page</strong>.</li>
+<li><strong>One row per product</strong>, with normalised numeric columns for filtering and
+  comparison (<code>memory_gb</code>, <code>max_ai_tops</code>, <code>power_envelope_max_w</code>,
+  <code>operating_temp_min_c</code>, <code>ethernet_ports</code>, <code>poe_ports</code>, ...).</li>
+<li>A system prompt and a recorded five-query transcript ready for the call.</li>
+<li>A deterministic query runner (<code>demo/demo_queries.py</code>) so every fact in the
+  transcript can be checked without an LLM.</li>
+</ul>
+<hr />
+<h2>3. Their problems -&gt; demo moments</h2>
+<table>
+<thead>
+<tr>
+<th>Their problem</th>
+<th>What we show on the call</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Applications engineers answer the same spec questions all day</td>
+<td>Q1: instant spec lookup with datasheet/page citation</td>
+</tr>
+<tr>
+<td>Customers struggle to choose between similar modules</td>
+<td>Q2: side-by-side comparison with a clear recommendation</td>
+</tr>
+<tr>
+<td>Customers email because the website cannot filter hard requirements</td>
+<td>Q3: requirement filter across all 20 products</td>
+</tr>
+<tr>
+<td>Customers describe an application, not a part number</td>
+<td>Q4: use-case recommendation (railway + 4 GMSL2)</td>
+</tr>
+<tr>
+<td>Sales needs a safe "I don't know" instead of a hallucination</td>
+<td>Q5: graceful escalation on price / lead time</td>
+</tr>
+<tr>
+<td>Internal Sales needs lifecycle awareness</td>
+<td>EOL flags surfaced in Q3 and in every recommendation</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4. The catalog in one paragraph</h2>
+<p>The workbook has three working sheets:</p>
+<ol>
+<li><strong>Catalog</strong> - one wide row per product. Identity columns first, then ~60
+   normalised key specs, then ~20 raw-only attributes, then <code>source_file</code>,
+   <code>source_pages</code> and the original description.</li>
+<li><strong>Spec_Values</strong> - the provenance layer: one row per value with
+   <code>product_name</code>, <code>spec_type</code>, <code>attribute</code>, <code>value</code>, <code>source_file</code>, <code>page</code>, and
+   the canonical column it feeds.</li>
+<li><strong>Spec_Dictionary</strong> - every attribute, how many products use it, example
+   values, and what it means.</li>
+</ol>
+<p>A blank cell means <strong>not stated in the datasheet</strong>, never zero. Ranges are split
+into <code>_min</code> / <code>_max</code>. Module power uses <code>Power Envelope</code>; partner systems often
+use <code>Max Power Consumption</code>; both are kept and labelled.</p>
+<hr />
+<h2>5. The 30-minute call plan</h2>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Segment</th>
+<th>What to say / do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0-2 min</td>
+<td>Frame the problem</td>
+<td>"Your team answers the same three questions: fit, compare, where is the value. We built the answer on your own 20 datasheets."</td>
+</tr>
+<tr>
+<td>2-5 min</td>
+<td>Show the catalog</td>
+<td>Open the Excel. Show one row, the numeric columns, then the <code>Spec_Values</code> page citations.</td>
+</tr>
+<tr>
+<td>5-12 min</td>
+<td>Q1 + Q2</td>
+<td>Spec lookup then AGX Orin 32GB vs 64GB. Let them pick the comparison.</td>
+</tr>
+<tr>
+<td>12-20 min</td>
+<td>Q3 + Q4</td>
+<td>Requirement filter, then the railway recommendation. This is the "wow" moment.</td>
+</tr>
+<tr>
+<td>20-24 min</td>
+<td>Q5 + guardrails</td>
+<td>Ask a price question on purpose. Show the agent refusing to guess and escalating.</td>
+</tr>
+<tr>
+<td>24-28 min</td>
+<td>Internal Sales angle</td>
+<td>Filter to Active vs EOL; show how a rep can answer lifecycle instantly.</td>
+</tr>
+<tr>
+<td>28-30 min</td>
+<td>Close</td>
+<td>"This is 20 datasheets. Your real catalog is thousands. The same pipeline scales; the agent gets better as the catalog grows."</td>
+</tr>
+</tbody>
+</table>
+<p><strong>If the call runs short:</strong> ask them for a real customer question from last
+week and answer it live from the catalog.</p>
+<p><strong>If they challenge accuracy:</strong> open <code>Spec_Values</code> and show the exact PDF/page
+behind the answer.</p>
+<hr />
+<h2>6. Demo queries and answers</h2>
+<p>Full transcripts are in <code>demo/agent_transcript.md</code>. Short versions for the rep:</p>
+<h3>Q1 - Spec lookup (+ provenance)</h3>
+<p><strong>Ask:</strong> "What is the memory bandwidth and max AI performance of the Jetson AGX Orin 64GB, and where is it in the datasheet?"</p>
+<p><strong>Answer:</strong> 64 GB LPDDR5, <strong>204.8 GB/s</strong>, <strong>275 TOPS</strong> (INT8 sparse), 5.3 FP32
+TFLOPS. Source: p.1 of <code>NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf</code>.</p>
+<p><strong>Why it lands:</strong> the answer includes the page, so the AE can forward it
+straight to a distributor.</p>
+<hr />
+<h3>Q2 - Compare products</h3>
+<p><strong>Ask:</strong> "Compare the Jetson AGX Orin 32GB and 64GB for a multi-camera vision workload."</p>
+<p><strong>Answer:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Spec</th>
+<th>32GB</th>
+<th>64GB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Memory</td>
+<td>32 GB</td>
+<td>64 GB</td>
+</tr>
+<tr>
+<td>Bandwidth</td>
+<td>204.8 GB/s</td>
+<td>204.8 GB/s</td>
+</tr>
+<tr>
+<td>CPU / CUDA</td>
+<td>8 / 1,792</td>
+<td>12 / 2,048</td>
+</tr>
+<tr>
+<td>TOPS</td>
+<td>200 (241 Super)</td>
+<td>275</td>
+</tr>
+<tr>
+<td>FP32</td>
+<td>3.8 TFLOPS</td>
+<td>5.3 TFLOPS</td>
+</tr>
+<tr>
+<td>Power</td>
+<td>15-40 W</td>
+<td>15-60 W</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recommendation:</strong> 64GB for more memory / streams / CPU; 32GB for lower power
+and cost. Bandwidth is identical, so do not sell 64GB as a bandwidth upgrade.</p>
+<hr />
+<h3>Q3 - Filter by requirements</h3>
+<p><strong>Ask:</strong> "Which fanless systems have at least 2 Ethernet ports, CAN, PoE, and start at -20 C or lower?"</p>
+<p><strong>Answer:</strong> <strong>Vecow EAC-2100</strong> (4x GbE, 2x PoE+, CAN, -20..65 C, Active) and
+<strong>Seeed reComputer Industrial J2012</strong> (2x GbE, 1x PoE, CAN, -20..60 C, <strong>EOL</strong>).
+NRU-120S matches electrically but is "Fan/Fanless" and EOL.</p>
+<p><strong>Why it lands:</strong> it filters by hard engineering constraints, not marketing
+categories, and it surfaces the EOL risk automatically.</p>
+<hr />
+<h3>Q4 - Recommend for a use case</h3>
+<p><strong>Ask:</strong> "We need a rugged railway edge box with 4 GMSL2 cameras, 4 Ethernet, CAN, 9-50V input, -20 C operation, fanless. What fits?"</p>
+<p><strong>Answer:</strong> <strong>Vecow EAC-2100</strong> - 4x GMSL2, 4x GbE (2x PoE+), CAN, 9-50 VDC,
+-20..65 C, fanless, EN50155 / EN50121-3-2, application domain railway.
+<strong>Caveat:</strong> Xavier NX, 21 TOPS, 8 GB RAM, 16 GB storage. If they need much more
+AI headroom, this catalog has no railway-certified AGX Orin box.</p>
+<p><strong>Why it lands:</strong> this is a real design-in conversation, not a keyword search.</p>
+<hr />
+<h3>Q5 - The catalog cannot answer</h3>
+<p><strong>Ask:</strong> "What is the unit price, lead time, warranty and volume discount for the Jetson AGX Orin 64GB?"</p>
+<p><strong>Answer:</strong> "I can't answer that from the datasheet catalog; it contains
+technical specs only. I won't guess at commercial terms. Next step: NVIDIA
+Marketplace / distributor for a quote and availability."</p>
+<p><strong>Why it lands:</strong> it shows the agent is safe in front of customers, which is
+the #1 objection to a generic chatbot.</p>
+<hr />
+<h2>7. Use cases we identified for this company</h2>
+<ol>
+<li><strong>Website / distributor spec lookup</strong> - fast, cited answers on memory,
+   power, temperature, interfaces, certifications.</li>
+<li><strong>Module selection and comparison</strong> - 32GB vs 64GB, Orin vs Xavier, module
+   vs partner system.</li>
+<li><strong>Requirement-based filtering</strong> - Ethernet/PoE/CAN/serial/camera count,
+   temperature range, power input, lifecycle.</li>
+<li><strong>Use-case recommendation</strong> - railway, rugged vision, camera-heavy edge,
+   low-power entry AI.</li>
+<li><strong>Internal Sales enablement</strong> - EOL/lifecycle, Super-mode caveats, "what can
+   I safely promise" guardrails.</li>
+<li><strong>Documentation navigation</strong> - "where is this value in the PDF?" with page
+   citations.</li>
+</ol>
+<hr />
+<h2>8. Questions I would ask the Sales rep before the call</h2>
+<ol>
+<li>Which product lines does the prospect sell most: modules, developer kits,
+   or partner systems? Should the demo lead with one?</li>
+<li>Do their customers ask about <strong>price / lead time / stock</strong> on the website
+   today? If yes, what system should the agent hand off to?</li>
+<li>Is <strong>lifecycle / EOL</strong> a sensitive topic? Should we show EOL flags openly?</li>
+<li>Which competitors are they comparing against (generic chatbot vendor,
+   distributor portal, internal search)? What does the generic vendor demo show?</li>
+<li>Are there <strong>region-specific certifications</strong> or market requirements
+   (EN50155, UKCA, KC, REACH) we should prioritise?</li>
+<li>Do they want citations visible to end customers, or only to internal Sales?</li>
+<li>Which 2-3 customer questions from last week should we rehearse live?</li>
+<li>Is there a <strong>pricing feed / PIM / PLM</strong> we could connect after the demo?</li>
+<li>Who owns the datasheets, and how often do they change? What is the update
+   cadence?</li>
+<li>What does success look like on Thursday: a pilot, a data-connection
+    workshop, or a technical deep-dive?</li>
+</ol>
+<hr />
+<h2>9. Assumptions I made</h2>
+<ul>
+<li><strong>Audience:</strong> the live demo is for the Director of Applications Engineering
+  and Sales; the end users are website customers and distributors. The agent is
+  therefore concise and citation-first, not a deep technical debugger.</li>
+<li><strong>Scope:</strong> only the 20 supplied datasheets. I did not add NVIDIA marketing
+  claims, pricing, roadmap or stock data.</li>
+<li><strong>Manufacturer inference:</strong> NVIDIA reference products have no
+  <code>Identity/Manufacturer</code> row, so <code>manufacturer = NVIDIA</code> is inferred from the
+  source brand and flagged with <code>manufacturer_inferred = Yes</code>.</li>
+<li><strong>Device type inference:</strong> partner systems have no <code>Device Type</code> row, so they
+  are labelled <code>Edge AI System</code> and flagged with <code>device_type_inferred = Yes</code>.</li>
+<li><strong>TOPS comparability:</strong> TOPS values are quoted with their stated basis where
+  available. They are not normalised across INT8/FP4/FP16 or sparse/dense.</li>
+<li><strong>Power:</strong> module <code>Power Envelope</code> is not the same as system
+  <code>Max Power Consumption</code>; I kept both rather than forcing one column.</li>
+<li><strong>Temperature:</strong> ambient operating temperature and module junction/TTP
+  limits are different; they are separate columns.</li>
+<li><strong>Currency of data:</strong> values reflect the supplied sample datasheets, not
+  live NVIDIA marketplace data.</li>
+</ul>
+<hr />
+<h2>10. Guardrails and known limitations</h2>
+<ul>
+<li><strong>No structured commercial data.</strong> Price, lead time, warranty, MOQ,
+  discounts and stock are out of scope by design. One datasheet description
+  mentions a "$249" price for a developer kit; it stays as free text and is not
+  treated as a quote.</li>
+<li><strong>No live roadmap.</strong> The agent will not speculate about future products.</li>
+<li><strong>Partner systems are sparser.</strong> Some partner datasheets omit memory type,
+  bandwidth and CPU/GPU core counts. The agent says "not stated" rather than
+  inferring from the module family.</li>
+<li><strong>Super mode is separate.</strong> If a datasheet has no Super-mode row, the agent
+  does not assume one.</li>
+<li><strong>EOL is surfaced.</strong> Seeed reComputer J2012 and Neousys NRU-120S are EOL in
+  the supplied data; the agent leads with that before recommending them.</li>
+<li><strong>Citations are per value.</strong> The <code>Catalog</code> sheet is for filtering; the
+  <code>Spec_Values</code> sheet is the audit trail.</li>
+</ul>
+<hr />
+<h2>11. Why us instead of a generic chatbot</h2>
+<table>
+<thead>
+<tr>
+<th>Generic chatbot</th>
+<th>Rapidflare product copilot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Answers from general web knowledge</td>
+<td>Answers only from the company's datasheets</td>
+</tr>
+<tr>
+<td>Cannot show where a number came from</td>
+<td>Cites the PDF and page for every value</td>
+</tr>
+<tr>
+<td>Confuses modules, kits and systems</td>
+<td>Understands product category and compatibility</td>
+</tr>
+<tr>
+<td>Hallucinates price / stock</td>
+<td>Refuses commercial questions and escalates</td>
+</tr>
+<tr>
+<td>Needs a new prompt for each product line</td>
+<td>Same pipeline scales to thousands of datasheets</td>
+</tr>
+<tr>
+<td>One chat window</td>
+<td>A catalog your team can filter, audit and reuse</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The close:</strong> "The demo is 20 PDFs. The value is the pipeline: point it at
+your real catalog and every customer, distributor and rep gets the same cited
+answers."</p>
+<hr />
+<h2>12. What we would automate next</h2>
+<ol>
+<li><strong>Connector library</strong> - one parser per datasheet family (NVIDIA reference,
+   partner system, future IGX) with confidence scoring.</li>
+<li><strong>Human review queue</strong> - flag low-confidence or conflicting values before
+   they reach the agent.</li>
+<li><strong>Incremental refresh</strong> - watch a folder / DAM / PIM, re-ingest only changed
+   PDFs, keep a versioned catalog.</li>
+<li><strong>Pricing and availability feed</strong> - connect the commercial data the
+   datasheets do not contain.</li>
+<li><strong>Evaluation set</strong> - a growing set of real customer questions with expected
+   answers and citations, run on every catalog update.</li>
+<li><strong>Agent telemetry</strong> - log unanswered questions and route them back to
+   Applications Engineering as content gaps.</li>
+</ol></body></html>
