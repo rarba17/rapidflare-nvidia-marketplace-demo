@@ -4,6 +4,8 @@ A deterministic ingestion pipeline that turns 20 NVIDIA Jetson / IGX and partner
 datasheet PDFs into one Excel catalog, plus a demo agent setup, five demo
 queries and the Sales Demo Pack for the live call.
 
+**Repo:** https://github.com/rarba17/rapidflare-nvidia-marketplace-demo
+
 The pipeline contains **no LLM calls**. PDFs in, Excel out.
 
 ---
