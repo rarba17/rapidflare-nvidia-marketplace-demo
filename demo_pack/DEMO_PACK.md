@@ -5,6 +5,7 @@
 **Dry run:** Tuesday
 **Built by:** Rapidflare FDE
 **Repo:** https://github.com/rarba17/rapidflare-nvidia-marketplace-demo
+**PDF:** [DEMO_PACK.pdf](DEMO_PACK.pdf)
 **Catalog:** `output/jetson_catalog.xlsx` (in the repo above)
 **Supporting files:** `demo/agent_prompt.md`, `demo/agent_transcript.md`,
 `demo/demo_queries.py`, `demo_pack/LOOM_SCRIPTS.md`
